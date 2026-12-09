@@ -93,16 +93,18 @@ body{display:flex;align-items:center;justify-content:center;font-family:"InvSeri
 
 /* ---------- P1 invitation (vertical columns inside the gate of light) ---------- */
 .cols{left:50%;top:21%;height:52%;transform:translateX(-50%);display:flex;flex-direction:row-reverse;gap:calc(var(--u)*17);align-items:flex-start}
-.cols p{writing-mode:vertical-rl;font-size:calc(var(--u)*18.5);letter-spacing:.34em;line-height:1;font-weight:500;white-space:nowrap;text-shadow:0 0 calc(var(--u)*10) rgba(40,110,255,.9);--an:wipeD;--t:1.3s}
-.cols p.hd{font-family:"InvHeavy","InvSerif",serif;font-weight:900;font-size:calc(var(--u)*21)}
+.cols p{writing-mode:vertical-rl;font-size:calc(var(--u)*19);letter-spacing:.34em;line-height:1;font-weight:700;color:#fff;white-space:nowrap;text-shadow:0 calc(var(--u)*1) calc(var(--u)*3) rgba(0,14,90,.95),0 0 calc(var(--u)*14) rgba(0,30,150,.9);--an:wipeD;--t:1.3s}
+.cols p.hd{font-family:"InvHeavy","InvSerif",serif;font-weight:900;font-size:calc(var(--u)*22);background:linear-gradient(180deg,#fff6d2 0%,#ffe08e 45%,#f3bf58 100%);-webkit-background-clip:text;background-clip:text;color:transparent;animation-name:wipeD;text-shadow:none;filter:drop-shadow(0 calc(var(--u)*1) calc(var(--u)*3) rgba(0,14,90,.9)) drop-shadow(0 0 calc(var(--u)*10) rgba(255,190,80,.45))}
 .cols p.ind{margin-top:calc(var(--u)*44)}
 .cols p.ind2{margin-top:calc(var(--u)*88)}
 .seal{left:0;right:0;top:79.5%;display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*12);white-space:nowrap}
 .seal span{height:1px;width:calc(var(--u)*40);background:linear-gradient(90deg,transparent,#f3cd78)}
 .seal span:last-child{transform:scaleX(-1)}
-.seal b{font-size:calc(var(--u)*12.5);letter-spacing:.32em;text-indent:.32em;font-weight:500;color:#ffe7ae}
-.gatesweep{left:0;right:0;top:0;bottom:19%;background:linear-gradient(180deg,transparent 0,rgba(140,190,255,.16) 45%,rgba(255,226,150,.22) 50%,transparent 58%);background-size:100% 260%;mix-blend-mode:screen;animation:gate 5.5s ease-in-out infinite}
-@keyframes gate{0%{background-position:0 130%}70%,100%{background-position:0 -130%}}
+.seal b{font-size:calc(var(--u)*12.5);letter-spacing:.32em;text-indent:.32em;font-weight:700;color:#ffe9b4;text-shadow:0 calc(var(--u)*1) calc(var(--u)*3) rgba(0,14,90,.95)}
+.glint{width:calc(var(--u)*26*var(--s,1));aspect-ratio:1;margin:calc(var(--u)*-13*var(--s,1)) 0 0 calc(var(--u)*-13*var(--s,1));opacity:0;
+  background:radial-gradient(closest-side,#fff 0,rgba(255,236,180,.9) 12%,rgba(255,205,110,.25) 38%,transparent 62%),linear-gradient(90deg,transparent 12%,rgba(255,244,214,.95) 50%,transparent 88%) center/100% 1.5px no-repeat,linear-gradient(0deg,transparent 12%,rgba(255,244,214,.95) 50%,transparent 88%) center/1.5px 100% no-repeat;
+  animation:glint 3.6s ease-in-out infinite}
+@keyframes glint{0%,100%{opacity:0;transform:scale(.3) rotate(0deg)}45%{opacity:1;transform:scale(1) rotate(45deg)}70%{opacity:.15;transform:scale(.6) rotate(70deg)}}
 
 /* ---------- P2 four lines + trophy ---------- */
 .honor{left:calc(var(--u)*30);right:calc(var(--u)*30);top:6.5%}
@@ -164,7 +166,7 @@ body{display:flex;align-items:center;justify-content:center;font-family:"InvSeri
 #curtain{position:absolute;inset:0;z-index:60;background:#020b33;display:flex;align-items:center;justify-content:center;transition:opacity .9s ease .1s}
 #curtain.gone{opacity:0;pointer-events:none}
 #curtain i{width:calc(var(--u)*44);height:calc(var(--u)*44);border-radius:50%;border:2px solid rgba(255,226,160,.2);border-top-color:#ffe2a0;animation:spin 1s linear infinite}
-@media (prefers-reduced-motion:reduce){.page.on .bg,.orbit,.beam,.gatesweep{animation:none}}
+@media (prefers-reduced-motion:reduce){.page.on .bg,.orbit,.beam{animation:none}}
 </style>
 </head>
 <body>
@@ -198,10 +200,10 @@ body{display:flex;align-items:center;justify-content:center;font-family:"InvSeri
 
   <!-- P1 邀请语 -->
   <section class="page p1">
-    <div class="plate"><div class="bg" style="background-image:url(assets/bg1.jpg)"></div><div class="abs gatesweep"></div></div>
+    <div class="plate"><div class="bg" style="background-image:url(assets/bg1.jpg)"></div><i class="abs glint" style="left:50%;top:1.5%;--s:1.5;animation-delay:0s"></i><i class="abs glint" style="left:23%;top:13%;--s:1;animation-delay:0.9s"></i><i class="abs glint" style="left:78%;top:12%;--s:1.1;animation-delay:1.7s"></i><i class="abs glint" style="left:9%;top:38%;--s:0.9;animation-delay:2.4s"></i><i class="abs glint" style="left:91%;top:36%;--s:1;animation-delay:0.4s"></i><i class="abs glint" style="left:12%;top:62%;--s:1.1;animation-delay:1.3s"></i><i class="abs glint" style="left:89%;top:60%;--s:0.9;animation-delay:2.9s"></i><i class="abs glint" style="left:50%;top:81.5%;--s:1.3;animation-delay:2.0s"></i></div>
     <div class="vig"></div>
     <div class="abs cols">
-      <p class="hd gold a" style="--d:.5s">尊敬的各位领导：</p>
+      <p class="hd a" style="--d:.5s">尊敬的各位领导：</p>
       <p class="a ind" style="--d:1.0s">岁序更替，新程将启。</p>
       <p class="a ind" style="--d:1.5s">这一年，承蒙引领，同心致远。</p>
       <p class="a ind" style="--d:2.0s">谨备游园之礼、表彰之盛，</p>
